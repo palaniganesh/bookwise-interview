@@ -31,21 +31,6 @@ public class ReturnBookCommandHandler : IRequestHandler<ReturnBookCommand, Retur
         ReturnBookCommand request,
         CancellationToken cancellationToken)
     {
-        // TODO (Story 4): Find the active borrowing record for this book+member combination.
-        // Return a meaningful error if no active borrowing is found for this member.
-
-        // TODO (Story 4): Close the borrowing record — set ReturnedAt to UtcNow.
-
-        // TODO (Story 4): Update Book.Status back to Available.
-
-        // TODO (Story 4): Persist the changes.
-
-        // TODO (Story 4): Publish a "BookReturned" event to Azure Service Bus.
-        // The Notification Service will check if any member has reserved this book.
-
-        // TODO (Story 4): Invalidate the cache entry for this book.
-
-        // TODO (Story 4): Return ReturnResultDto including whether the return was on time.
 
         throw new NotImplementedException("Story 4 — implement ReturnBookCommandHandler");
     }
