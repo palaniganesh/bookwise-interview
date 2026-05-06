@@ -5,6 +5,7 @@ using BookWise.Infrastructure.Caching;
 using BookWise.Infrastructure.Messaging;
 using BookWise.Infrastructure.Persistence;
 using BookWise.Infrastructure.Repositories;
+using BookWise.Infrastructure.Storage;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -39,9 +40,8 @@ public static class InfrastructureServiceExtensions
             new ServiceBusClient(configuration.GetConnectionString("ServiceBus")));
         services.AddScoped<IEventPublisher, ServiceBusEventPublisher>();
 
-        // ── Cover Image (Azure Blob) ───────────────────────────────────────
-        // TODO: Register ICoverImageService with the Azure Blob container base URL
-        // services.AddScoped<ICoverImageService, AzureBlobCoverImageService>();
+        // ── Cover Image ─────────────────────────────────────────────────────
+        services.AddScoped<ICoverImageService, CoverImageService>();
 
         return services;
     }
