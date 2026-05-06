@@ -1,0 +1,27 @@
+## .NET
+bin/
+obj/
+TestResults/
+*.trx
+*.coverage
+*.nupkg
+*.snupkg
+*.user
+*.suo
+*.userprefs
+.vs/
+_ReSharper*/
+*.DotSettings.user
+
+## IDE
+.idea/
+*.swp
+
+## Environment & Secrets
+appsettings.*.local.json
+.env
+*.pfx
+
+## OS
+.DS_Store
+Thumbs.db
